@@ -10,8 +10,7 @@ export interface ShadowRecord {
 }
 
 export type PatchResult =
-  | { ok: true; record: ShadowRecord }
-  | { ok: false; reason: 'not_found' | 'version_conflict' };
+  { ok: true; record: ShadowRecord } | { ok: false; reason: 'not_found' | 'version_conflict' };
 
 export interface ShadowStoreDeps {
   pool: Pool;

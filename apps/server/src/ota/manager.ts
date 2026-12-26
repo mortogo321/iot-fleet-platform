@@ -1,8 +1,7 @@
 import type { OtaProgress, WsEvent } from '@iot/shared';
 
 export type DeployResult =
-  | { ok: true }
-  | { ok: false; reason: 'device_not_found' | 'firmware_not_found' };
+  { ok: true } | { ok: false; reason: 'device_not_found' | 'firmware_not_found' };
 
 export interface OtaManagerDeps {
   deviceExists: (deviceId: string) => Promise<boolean>;
