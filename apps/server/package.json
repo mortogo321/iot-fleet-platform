@@ -10,14 +10,14 @@
   },
   "dependencies": {
     "@iot/shared": "workspace:*",
-    "hono": "^4.13.27",
-    "mqtt": "^5.18.0",
+    "hono": "^5.0.5",
+    "mqtt": "^5.18.1",
     "pg": "^8.23.1",
     "prom-client": "^15.1.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/pg": "^8.23.1",
-    "aedes": "^1.3.0"
+    "aedes": "^2.2.0"
   }
 }
