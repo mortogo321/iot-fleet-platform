@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@iot/shared": "workspace:*",
-    "mqtt": "^5.16.1",
+    "mqtt": "^5.18.0",
     "zod": "^4.6.7"
   }
 }

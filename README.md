@@ -71,6 +71,7 @@ flowchart LR
 ## What this demonstrates
 
 **Device lifecycle & identity**
+
 - Provisioning API issues per-device credentials; secrets stored as argon2id hashes, returned once.
 - The broker holds **no credential state**: EMQX delegates connect auth _and_ per-topic authorization
   to the platform over HTTP. Devices can only touch their own topics (`clientid == username ==
@@ -78,6 +79,7 @@ flowchart LR
 - Presence via MQTT Last Will: retained `online`/`offline` status, reflected live in the console.
 
 **Telemetry pipeline**
+
 - Server consumes `$share/ingest/telemetry/+` — a shared subscription, so ingest scales horizontally
   by adding server replicas without duplicate delivery.
 - Boundary validation with zod (unknown fields rejected), device clock-skew guard, micro-batched
@@ -87,20 +89,24 @@ flowchart LR
   30-day retention policy.
 
 **Device shadow (digital twin)**
+
 - Desired vs reported state with optimistic versioning (stale writes → 409), delta computation and
   `shadow/delta` push; devices apply and re-report. Reporting interval is shadow-driven — change it
   in the console and watch the cadence change.
 
 **RPC over MQTT**
+
 - Synchronous HTTP façade over async messaging: `POST /api/devices/:id/rpc` publishes a correlated
   request, awaits the device's response by `requestId`, times out with 504. `identify`, `readNow`,
   `getState`, `reboot` (device actually drops offline and LWT fires).
 
 **OTA firmware rollout (simulated transfer, real state machine)**
+
 - Register firmware versions, deploy via shadow `desired.firmwareVersion`; devices stream progress
   (`downloading → verifying → applying → rebooting → complete`) rendered as a live progress bar.
 
 **Rules engine & alerting**
+
 - Threshold rules with **sustained-duration** firing (must hold N seconds), per-device cooldown,
   and auto-resolve; scoped to a device, a device kind, or the whole fleet.
 - Actions: WebSocket event, MQTT `alerts/{deviceId}` publish, and **HMAC-SHA256-signed webhooks**
@@ -108,6 +114,7 @@ flowchart LR
   refuses loopback/private/link-local/metadata addresses.
 
 **Observability**
+
 - Prometheus metrics (ingest rate, batch-flush latency histogram, buffer drops, alert firings, RPC
   outcomes, WS clients, MQTT connectivity) + a provisioned Grafana dashboard reading both
   Prometheus and TimescaleDB.
@@ -195,6 +202,7 @@ auto-resolve driven by the simulator's injected anomaly episodes.
 ## Scaling & production notes
 
 Deliberate POC boundaries, and what changes in production:
+
 - **Broker-restart resilience**: the platform dials a _fresh_ MQTT client on every backoff attempt
   (mqtt.js `reconnect()` pins the previously resolved broker address — fatal when a containerized
   broker comes back with a new IP), and its HTTP idle timeout deliberately outlives EMQX's
